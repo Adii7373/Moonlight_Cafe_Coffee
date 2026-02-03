@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #fef7ec;
+    --latte: #e6d2c3;
+    --mocha: #8b7355;
+    --dark-brown: #5d4037;
+    --espresso: #3e2723;
+    --gold: #d4af37;
+    --shadow: rgba(94, 64, 55, 0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--latte) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Coffee Background Animation */
+.coffee-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.coffee-bean {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: var(--espresso);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+}
+
+.coffee-bean:nth-child(1) {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.coffee-bean:nth-child(2) {
+    top: 60%;
+    left: 80%;
+    animation-delay: -5s;
+}
+
+.coffee-bean:nth-child(3) {
+    top: 80%;
+    left: 40%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* Order Card */
+.order-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 247, 236, 0.95) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: 
+        0 20px 40px var(--shadow),
+        0 8px 24px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--mocha), var(--gold));
+    border-radius: 24px 24px 0 0;
+}
+
+/* Card Header */
+.card-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.icon-container {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--gold), var(--mocha));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    transition: var(--transition);
+}
+
+.icon-container:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.icon-container i {
+    font-size: 2rem;
+    color: white;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--espresso), var(--mocha));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--mocha);
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* Form Styles */
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: var(--dark-brown);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.form-label i {
+    color: var(--mocha);
+    width: 16px;
+}
+
+.form-input {
+    padding: 16px 20px;
+    border: 2px solid rgba(139, 115, 85, 0.1);
+    border-radius: 16px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    color: var(--espresso);
+    width: 100%;
+}
+
+.form-input::placeholder {
+    color: rgba(139, 115, 85, 0.6);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--mocha);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-input:hover {
+    border-color: rgba(139, 115, 85, 0.3);
+}
+
+/* Submit Button */
+.submit-btn {
+    margin-top: 16px;
+    padding: 18px 32px;
+    background: linear-gradient(135deg, var(--mocha), var(--dark-brown));
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(139, 115, 85, 0.3);
+    width: 100%;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.submit-btn:hover::before {
+    left: 100%;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(139, 115, 85, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    transition: var(--transition);
+}
+
+.submit-btn:hover .btn-icon {
+    transform: translateX(4px);
+}
+
+/* Card Footer */
+.card-footer {
+    margin-top: 24px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(139, 115, 85, 0.1);
+}
+
+.card-footer p {
+    color: var(--mocha);
+    font-size: 0.85rem;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .order-card {
+        padding: 32px 24px;
+        border-radius: 20px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .icon-container {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .icon-container i {
+        font-size: 1.5rem;
+    }
+    
+    .form-input {
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .order-card {
+        padding: 24px 20px;
+    }
+    
+    .title {
+        font-size: 1.75rem;
+    }
+}
